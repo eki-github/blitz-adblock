@@ -13,8 +13,10 @@ namespace BlitzAdblock {
         static int Main(string[] args) {
             bool menu = args.Length == 0 && !Console.IsInputRedirected;
             bool shortcut = args.Length > 0 && (args[0] == "launch" || args[0] == "startup");
-            if (shortcut) FreeConsole();
+            bool watch = args.Length == 4 && args[0] == "watch";
+            if (shortcut || watch) FreeConsole();
             try {
+                if (watch) { Takeover.Watch(args[1], args[2], args[3] == "attached"); return 0; }
                 if (args.Length == 1 && (args[0] == "--help" || args[0] == "-h")) {
                     Help(); return 0;
                 }
@@ -57,7 +59,7 @@ namespace BlitzAdblock {
                 return 0;
             } catch (Exception e) {
                 Console.Error.WriteLine("Blitz Adblock: " + e.Message);
-                if (shortcut || menu) MessageBox.Show(e.Message, "Blitz Adblock", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (shortcut || watch || menu) MessageBox.Show(e.Message, "Blitz Adblock", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return 1;
 
             }

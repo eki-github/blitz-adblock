@@ -18,7 +18,9 @@ Exit Blitz from the system tray. Open **Uninstall Blitz Adblock Patch** in the S
 
 Patched shortcuts start a small helper from the Blitz installation directory. It launches the original Blitz executable with Chromium hostname rules for known ad providers. During that session, the helper applies a stylesheet to recognized Blitz desktop pages over private, inherited pipes. This hides ad placements and allows the surrounding layout to reclaim the space. Blitz continues to provide the game data, builds and overlays.
 
-The original Blitz executable and application archive stay intact. Opening Blitz.exe directly starts a standard session. Changes to Blitz domains or page layouts can require updated filter rules.
+Blitz restarts itself after an update, without the patch's options. When a session ends, a temporary copy of the helper watches for such a restart (about 15 seconds, or until the update finishes) and reopens Blitz with the filter. The patched shortcut and sign-in entry likewise replace a standard session that started first.
+
+The original Blitz executable and application archive stay intact. At other times, opening Blitz.exe directly starts a standard session. Changes to Blitz domains or page layouts can require updated filter rules.
 
 ## Compatibility
 

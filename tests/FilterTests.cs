@@ -25,6 +25,8 @@ namespace BlitzAdblock {
                     Expect(!rule.Contains("*.cloudfront.net") && !rule.Contains("blitz.gg") &&
                         !rule.Contains("127.0.0.1") && !rule.Contains("*.googleapis.com"), "Overbroad rule");
                 }
+                Expect(Takeover.KeptArguments("\"C:\\Blitz.exe\" --updated") == "--updated", "Update marker lost");
+                Expect(Takeover.KeptArguments("\"C:\\Blitz.exe\" --remote-debugging-pipe --remote-debugging-io-pipes=8,9 --relaunch") == "--relaunch", "Stale pipe handles kept");
                 var json = new JavaScriptSerializer();
                 var events = new List<object> {
                     new { method = "Target.targetCreated", @params = new { targetInfo = new { targetId = "overlay", type = "page", url = "file:///overlay.html" } } },
